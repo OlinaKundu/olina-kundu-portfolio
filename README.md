@@ -2,7 +2,7 @@
 
 [View my live portfolio on Vercel](https://olina-portfolio-eta.vercel.app)
 
-Selected work in applied AI, network engineering, and TinyML security. The portfolio includes my projects, research experience, and contact details.
+Selected work in applied AI, network engineering, and security. The portfolio includes my projects, research experience, and contact details.
 
 ## Explore
 

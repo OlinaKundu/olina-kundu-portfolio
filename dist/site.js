@@ -1,14 +1,19 @@
 const filters = document.querySelector('.filters');
 filters.hidden = false;
-filters.addEventListener('click', event => {
-  const selected = event.target.closest('button');
-  if (!selected) return;
+function filterProjects(kind) {
   for (const button of filters.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button === selected));
+    button.setAttribute('aria-pressed', String(button.dataset.filter === kind));
   }
   for (const project of document.querySelectorAll('[data-kind]')) {
-    project.hidden = selected.dataset.filter !== 'all' && selected.dataset.filter !== project.dataset.kind;
+    project.hidden = kind !== 'all' && !project.dataset.kind.split(' ').includes(kind);
   }
+}
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (selected) filterProjects(selected.dataset.filter);
+});
+document.querySelectorAll('[data-show]').forEach(link => {
+  link.addEventListener('click', () => filterProjects(link.dataset.show));
 });
 
 const cat = document.querySelector('#cat');
